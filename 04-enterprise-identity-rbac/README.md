@@ -138,4 +138,15 @@ This separation reduces unnecessary infrastructure privileges and limits the pot
 
 These limitations will be considered during implementation, validation and future architecture improvements.
 
-**Architecture status:** Designed and reviewed. Implementation and security validation are pending.
+## 7. Runbook Implementation and Validation
+
+I built a PowerShell runbook to deallocate idle DEV virtual machines. The Azure Automation Account `aa-portfolio-finops` uses its system-assigned managed identity to authenticate without a stored credential. I assigned it the `Virtual Machine Contributor` role on `rg-portfolio-dev`.
+
+![Managed identity role assignment scoped to the DEV resource group](screenshots/03-finops-managed-identity-rbac.webp)
+
+| Test | Result |
+| --- | --- |
+| Query the DEV resource group | The job completed, found zero VMs and reported that no action was required. |
+| Deliberately target the PROD resource group | Azure denied the VM read request. This was the expected result. |
+
+**Pending validation:** Verify that the runbook selects the intended DEV test VM and moves it from `Running` to `Stopped (deallocated)`.
