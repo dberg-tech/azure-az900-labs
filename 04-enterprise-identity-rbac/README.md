@@ -142,7 +142,7 @@ These limitations will be considered during implementation, validation and futur
 
 I built a PowerShell runbook to deallocate idle DEV virtual machines. The Azure Automation Account `aa-portfolio-finops` uses its system-assigned managed identity to authenticate without a stored credential. I assigned it the `Virtual Machine Contributor` role on `rg-portfolio-dev`.
 
-![Managed identity role assignment scoped to the DEV resource group](screenshots/03-finops-managed-identity-rbac.webp)
+![Managed identity role assignment scoped to the DEV resource group](screenshots/03-finops-managed-identity-rbac.png)
 
 | Test | Result |
 | --- | --- |
