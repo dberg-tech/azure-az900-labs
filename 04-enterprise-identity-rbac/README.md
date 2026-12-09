@@ -149,4 +149,8 @@ I built a PowerShell runbook to deallocate idle DEV virtual machines. The Azure 
 | Query the DEV resource group | The job completed, found zero VMs and reported that no action was required. |
 | Deliberately target the PROD resource group | Azure denied the VM read request. This was the expected result. |
 
+
+[DEV test output — zero VMs, no action required](screenshots/07-runbook-empty-environment-validation.png)
+
+
 **Pending validation:** Verify that the runbook selects the intended DEV test VM and moves it from `Running` to `Stopped (deallocated)`.
