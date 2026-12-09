@@ -154,4 +154,5 @@ I built a PowerShell runbook to deallocate idle DEV virtual machines. The Azure 
 
 [PROD test output — Azure denied the VM read request](screenshots/06-runbook-prod-access-denied.png)
 
-**Pending validation:** Verify that the runbook selects the intended DEV test VM and moves it from `Running` to `Stopped (deallocated)`.
+| Run against a running DEV test VM | The intended VM changed from `Running` to `Stopped (deallocated)`. |
+| Run again against the same DEV test VM | The runbook skipped the already-deallocated VM. |
